@@ -28,5 +28,7 @@ def main():
     print(f"Total: {total_tokens}tok, Time: {t:.2f}s, Throughput: {throughput:.2f}tok/s")
 
 
+
+
 if __name__ == "__main__":
     main()

@@ -15,9 +15,10 @@ class Sequence:
     block_size = 256
     counter = count()
 
-    def __init__(self, token_ids: list[int], sampling_params = SamplingParams()):
+    def __init__(self, token_ids: list[int], sampling_params = SamplingParams(),req_id:int = None):
         self.seq_id = next(Sequence.counter)
         self.status = SequenceStatus.WAITING
+        self.req_id = req_id
         self.token_ids = copy(token_ids)
         self.last_token = token_ids[-1]
         self.num_tokens = len(self.token_ids)

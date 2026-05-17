@@ -19,10 +19,10 @@ class RMSNorm(nn.Module):
         x: torch.Tensor,
     ) -> torch.Tensor:
         orig_dtype = x.dtype
-        x = x.float()
+        x = x.float()#先转回高精度，进行归一化计算，后面再转回原本的精度
         var = x.pow(2).mean(dim=-1, keepdim=True)
         x.mul_(torch.rsqrt(var + self.eps))
-        x = x.to(orig_dtype).mul_(self.weight)
+        x = x.to(orig_dtype).mul_(self.weight)#下划线‘_’代表原地操作，减少内存分配
         return x
 
     @torch.compile
@@ -38,6 +38,7 @@ class RMSNorm(nn.Module):
         x.mul_(torch.rsqrt(var + self.eps))
         x = x.to(orig_dtype).mul_(self.weight)
         return x, residual
+    #和上面的基本一致，关键是精度的转换、原地运算
 
     def forward(
         self,
